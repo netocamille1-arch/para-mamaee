@@ -158,3 +158,163 @@
     </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Mãe</title>
+    <style>
+        /* Cores baseadas na sua imagem */
+        :root { 
+            --fundo-topo: #f2bc8d; 
+            --fundo-baixo: #3d1b0b; 
+            --card: rgba(214, 114, 39, 0.3); /* Laranja transparente */
+            --texto-principal: #ffffff;
+            --detalhe: #e88631;
+        }
+
+        body { 
+            background: linear-gradient(180deg, var(--fundo-topo) 0%, #e88631 50%, var(--fundo-baixo) 100%);
+            background-attachment: fixed;
+            color: var(--texto-principal); 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+
+        /* CARROSSEL DE FOTOS */
+        .carrossel { 
+            width: 100%; 
+            max-width: 350px; 
+            display: flex; 
+            overflow-x: auto; 
+            scroll-snap-type: x mandatory; 
+            border-radius: 20px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .carrossel img { width: 100%; flex-shrink: 0; scroll-snap-align: start; object-fit: cover; height: 350px; }
+
+        /* PLAYER DE MÚSICA */
+        .player { 
+            background: rgba(61, 27, 11, 0.6); /* Marrom escuro transparente */
+            backdrop-filter: blur(10px);
+            width: 100%; 
+            max-width: 350px; 
+            padding: 20px; 
+            border-radius: 20px; 
+            margin-bottom: 20px; 
+            box-sizing: border-box;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .player b { font-size: 1.1rem; display: block; margin-bottom: 5px; color: #fff; }
+        .player span { color: #f2bc8d; font-size: 0.9rem; }
+        audio { width: 100%; margin-top: 15px; filter: sepia(100%) saturate(300%) hue-rotate(-20deg); }
+
+        /* CONTADOR */
+        .container-contador { width: 100%; max-width: 350px; text-align: center; margin-bottom: 25px; }
+        .frase-filha { font-size: 1.3rem; font-weight: bold; margin-bottom: 15px; color: #fff; text-shadow: 1px 1px 4px rgba(0,0,0,0.3); }
+        .contador-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .box { 
+            background: rgba(255, 255, 255, 0.15); 
+            padding: 15px 5px; 
+            border-radius: 15px; 
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+        }
+        .box b { display: block; font-size: 1.4rem; color: #fff; }
+        .box label { font-size: 0.65rem; color: #fff; opacity: 0.8; text-transform: uppercase; }
+
+        /* TEXTO ESTILO SPOTIFY */
+        .spotify-text { 
+            background: linear-gradient(180deg, #d67227 0%, #3d1b0b 100%);
+            width: 100%; 
+            max-width: 350px; 
+            border-radius: 20px; 
+            padding: 25px; 
+            box-sizing: border-box; 
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .spotify-text h3 { margin: 0 0 20px 0; font-size: 0.8rem; letter-spacing: 2px; color: #f2bc8d; }
+        .texto-rolagem { font-size: 1.3rem; font-weight: bold; line-height: 1.5; color: #fff; height: 350px; overflow-y: auto; text-align: left; }
+        .texto-rolagem::-webkit-scrollbar { width: 4px; }
+        .texto-rolagem::-webkit-scrollbar-thumb { background: #f2bc8d; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="carrossel">
+        <img src="foto1.jpg" alt="Foto 1">
+        <img src="foto2.jpg" alt="Foto 2">
+        <img src="foto3.jpg" alt="Foto 3">
+        <img src="foto4.jpg" alt="Foto 4">
+        <img src="foto5.jpg" alt="Foto 5">
+    </div>
+
+    <div class="player">
+        <b>Slipping Through My Fingers</b>
+        <span>ABBA</span>
+        <audio controls>
+            <source src="musica.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="container-contador">
+        <span class="frase-filha">Sua filha há...</span>
+        <div class="contador-grid">
+            <div class="box"><b id="anos">0</b><label>Anos</label></div>
+            <div class="box"><b id="meses">0</b><label>Meses</label></div>
+            <div class="box"><b id="dias">0</b><label>Dias</label></div>
+            <div class="box"><b id="horas">0</b><label>Horas</label></div>
+            <div class="box"><b id="min">0</b><label>Minutos</label></div>
+            <div class="box"><b id="seg">0</b><label>Segundos</label></div>
+        </div>
+    </div>
+
+    <div class="spotify-text">
+        <h3>MENSAGEM PARA VOCÊ</h3>
+        <div class="texto-rolagem">
+            Mãe, a senhora é a melhor mãe que eu poderia ter nessa vida, eu sei que posso ser fria e grosseira na maioria das vezes, mas eu te amo e eu me importo com tudo que faz por mim e pelo que você já fez por mim.<br><br>
+            Eu posso não lembrar da maioria das coisas que fiz quando mais nova, mas eu sei que você sempre se esforçou por mim, eu sei que perco as vezes a paciência por ficar sendo sincera com a senhora sobre as coisas e a senhora não me me escutar, mas eu tbm me importo e quero ajudar.<br><br>
+            A senhora é bonita, inteligente e uma ótima mãe, mesmo com os gritos, as chineladas sksk, eu nunca fiquei triste com a senhora eu sempre me culpava e me achava uma filha péssima, que não deveria existir porque a senhora é uma mãe boa para mim.<br><br>
+            A senhora tem seu lado chato, estressada, lerda, debochada e sonsa, temmm, eu tbm não sou nenhuma flor perfeita, mas mesmo com os altos e baixos mesmo eu tendo ódio de algumas coisas que a senhora faz que me estressam, eu amo a senhora!<br><br>
+            Sempre que eu falo da senhora para outras pessoas eu falo bem, eu não tenho dinheiro pra um emprego chique, mas se eu tivesse te daria sim porque a senhora merece, não necessariamente por ter me aguentado esses anos todos, mas por ser uma mãe boa, entre muitas mães que não fariam o que a senhora faz por mim.<br><br>
+            Eu ainda vou te dar muito orgulho, por favor não me abrace limitesss KAKAAKAKA ❤️❤️❤️😘😘💋💋🥰🥰
+        </div>
+    </div>
+
+    <script>
+        function atualizar() {
+            const nasc = new Date(2007, 10, 9, 2, 40, 0);
+            const agora = new Date();
+            let a = agora.getFullYear() - nasc.getFullYear();
+            let m = agora.getMonth() - nasc.getMonth();
+            let d = agora.getDate() - nasc.getDate();
+            let h = agora.getHours() - nasc.getHours();
+            let min = agora.getMinutes() - nasc.getMinutes();
+            let s = agora.getSeconds() - nasc.getSeconds();
+
+            if (s < 0) { s += 60; min--; }
+            if (min < 0) { min += 60; h--; }
+            if (h < 0) { h += 24; d--; }
+            if (d < 0) { d += new Date(agora.getFullYear(), agora.getMonth(), 0).getDate(); m--; }
+            if (m < 0) { m += 12; a--; }
+
+            document.getElementById('anos').innerText = a;
+            document.getElementById('meses').innerText = m;
+            document.getElementById('dias').innerText = d;
+            document.getElementById('horas').innerText = h;
+            document.getElementById('min').innerText = min;
+            document.getElementById('seg').innerText = s;
+        }
+        setInterval(atualizar, 1000);
+        atualizar();
+    </script>
+</body>
+</html>
